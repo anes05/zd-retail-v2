@@ -201,8 +201,10 @@ details summary::-webkit-details-marker{display:none}
 /* === FORM === */
 .form-wrap{max-width:none}
 .form-wrap form{display:grid;gap:14px}
-.form-wrap form .btn{justify-self:start;padding-inline:34px}
-@media(max-width:560px){.form-wrap form .btn{justify-self:stretch;justify-content:center}}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.form-actions .btn{padding-inline:28px}
+.form-msg a{color:inherit;text-decoration:underline;font-weight:700}
+@media(max-width:560px){.form-actions .btn{flex:1;justify-content:center}}
 label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--fg)}
 input,select,textarea{font:15px/1.5 var(--font);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;background:var(--field);color:var(--fg);width:100%;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ring)}

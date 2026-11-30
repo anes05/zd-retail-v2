@@ -65,6 +65,10 @@ const T = {
     waIntro: {fr:'Bonjour, voici ma demande',ar:'عسلامة، هاو مطلبي',en:'Hello, here is my request'}
   },
   formOk:   {fr:'Votre message va s’ouvrir dans WhatsApp. Merci !',ar:'باش تتحلّ رسالتك في واتساب. يعطيك الصحة!',en:'Your message will open in WhatsApp. Thank you!'},
+  sending:  {fr:'Envoi en cours…',ar:'نبعثو في رسالتك…',en:'Sending…'},
+  formSent: {fr:'Votre demande a bien été envoyée. Nous vous répondrons rapidement. Merci !',ar:'مطلبك تبعث. باش نجاوبوك في أقرب وقت. يعطيك الصحة!',en:'Your request has been sent. We will get back to you shortly. Thank you!'},
+  formFail: {fr:'L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp.',ar:'ما تمّش الإرسال. عاود جرّب ولّا ابعثلنا على واتساب.',en:'Sending failed. Please try again or write to us on WhatsApp.'},
+  sendWa:   {fr:'Envoyer via WhatsApp',ar:'ابعث على واتساب',en:'Send via WhatsApp'},
   formErr:  {fr:'Veuillez remplir les champs obligatoires.',ar:'عمّر الخانات المطلوبة من فضلك.',en:'Please fill in the required fields.'},
   feats: {
     fr:['Des produits issus de producteurs tunisiens','Un réseau d’ambassadrices indépendantes','Un accompagnement commercial','De nouveaux canaux de distribution pour les producteurs'],
@@ -249,6 +253,10 @@ function renderContactChips(container) {
     </div>`;
 }
 
+/* Email sending (static site): paste a Web3Forms access key in config.js to enable it */
+const EMAIL_KEY = (window.ZD_CONFIG && window.ZD_CONFIG.web3formsKey) || '';
+const EMAIL_ON = EMAIL_KEY.length > 0;
+
 const AUTOCOMPLETE = {name:'name', phone:'tel', email:'email', city:'address-level2', company:'organization'};
 
 function renderForm(formEl, kind, hasCompany) {
@@ -275,7 +283,10 @@ function renderForm(formEl, kind, hasCompany) {
       <input type="checkbox" name="consent" required>
       <span>${t('fields.consent')}<span class="field-err" hidden></span></span>
     </label>
-    <button type="submit" class="btn">${t('fields.send')}</button>`;
+    <div class="form-actions">
+      <button type="submit" class="btn">${t('fields.send')}</button>
+      ${EMAIL_ON ? `<button type="button" class="btn wa-btn" data-wa>${waIcon(16)} ${t('sendWa')}</button>` : ''}
+    </div>`;
 
   const msgEl = formEl.previousElementSibling;
   msgEl.className = 'form-msg';
@@ -290,9 +301,7 @@ function renderForm(formEl, kind, hasCompany) {
 
   formEl.oninput = e => { if (e.target.name !== 'website') setErr(e.target, ''); };
 
-  formEl.onsubmit = e => {
-    e.preventDefault();
-    if (formEl.querySelector('[name="website"]').value) return;
+  const validate = () => {
     let firstBad = null;
     formEl.querySelectorAll('input:not([name="website"])').forEach(inp => {
       let text = '';
@@ -307,25 +316,74 @@ function renderForm(formEl, kind, hasCompany) {
       if (text && !firstBad) firstBad = inp;
     });
     if (firstBad) {
-      msgEl.textContent = t('formErr');
-      msgEl.className = 'form-msg err';
+      showMsg(esc(t('formErr')), 'err');
       firstBad.focus();
-      return;
+      return false;
     }
+    return true;
+  };
+
+  const showMsg = (html, cls) => { msgEl.innerHTML = html; msgEl.className = 'form-msg ' + cls; };
+  const kindLabel = kind === 'amb' ? t('amb') : kind === 'partner' ? t('partner') : t('contactTitle');
+  const collect = () => {
     const data = new FormData(formEl);
-    const kindLabel = kind === 'amb' ? t('amb') : kind === 'partner' ? t('partner') : t('contactTitle');
-    const lines = [`${t('fields.waIntro')} — ${kindLabel}`];
+    const out = {};
     ['name','phone','email','city','company','time','message'].forEach(k => {
       const v = (data.get(k) || '').toString().trim();
-      if (v) lines.push(`${t('fields.' + k)} : ${v}`);
+      if (v) out[k] = v;
     });
-    const url = waLink(lines.join('\n'));
+    return out;
+  };
+  const waUrl = fields => waLink([`${t('fields.waIntro')} — ${kindLabel}`,
+    ...Object.entries(fields).map(([k, v]) => `${t('fields.' + k)} : ${v}`)].join('\n'));
+
+  const sendWhatsApp = () => {
+    if (!validate()) return;
+    const url = waUrl(collect());
     const w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url;
-    msgEl.textContent = t('formOk');
-    msgEl.className = 'form-msg ok';
+    showMsg(esc(t('formOk')), 'ok');
     formEl.reset();
   };
+
+  const sendEmail = async () => {
+    if (!validate()) return;
+    const fields = collect();
+    const btn = formEl.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    showMsg(esc(t('sending')), 'ok');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          access_key: EMAIL_KEY,
+          subject: `ZD RETAIL — ${kindLabel}`,
+          from_name: 'ZD RETAIL (site web)',
+          ...fields,
+          message: fields.message || '—',
+          type: kind, lang: LANG, page: location.pathname.split('/').pop() || 'index.html',
+          botcheck: ''
+        })
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || res.status);
+      showMsg(esc(t('formSent')), 'ok');
+      formEl.reset();
+    } catch (err) {
+      showMsg(`${esc(t('formFail'))} <a href="${waUrl(fields)}" target="_blank" rel="noopener">${esc(t('sendWa'))}</a>`, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  formEl.onsubmit = e => {
+    e.preventDefault();
+    if (formEl.querySelector('[name="website"]').value) return;
+    if (EMAIL_ON) sendEmail(); else sendWhatsApp();
+  };
+  const waBtn = formEl.querySelector('[data-wa]');
+  if (waBtn) waBtn.onclick = () => { if (!formEl.querySelector('[name="website"]').value) sendWhatsApp(); };
 }
 
 /* ===================== MODAL ===================== */
