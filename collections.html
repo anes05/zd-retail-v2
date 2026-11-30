@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ZD RETAIL rapproche les producteurs tunisiens des consommateurs à travers un réseau d’ambassadrices indépendantes.">
+<meta name="theme-color" content="#ffffff">
+<title>Collections · ZD RETAIL</title>
+<link rel="icon" href="assets/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Exo+2:wght@300;400;500;600;700;800;900&display=swap">
+<script>
+/* Apply saved theme + language before first paint (default theme = light, like the WordPress reference) */
+(function(){var d=document.documentElement;try{
+  d.dataset.theme=localStorage.getItem('zd-theme')==='dark'?'dark':'light';
+  var l=localStorage.getItem('zd-lang');
+  if(l==='fr'||l==='ar'||l==='en'){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';}
+}catch(e){d.dataset.theme='light';}})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="collections">
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 id="pg-title"></h1>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="filter" id="cl-filter"></div>
+    <div class="grid" id="cl-grid"></div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
