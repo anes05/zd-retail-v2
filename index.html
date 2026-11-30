@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ZD RETAIL rapproche les producteurs tunisiens des consommateurs à travers un réseau d'ambassadrices indépendantes.">
+<title>ZD RETAIL · دوّر الدولاب</title>
+<link rel="icon" href="assets/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+/* === DESIGN TOKENS: cobalt retail — clean split grid, warm accent === */
+:root {
+  --blue:        #236e96;
+  --blue-hover:  #1a5478;
+  --blue-light:  #e8f4fb;
+  --orange:      #c9430b;
+  --orange-h:    #a83508;
+  --ink:         #183747;
+  --bg:          #ffffff;
+  --fg:          #183747;
+  --fg2:         #526a78;
+  --border:      #dce5ea;
+  --pale:        #f3f7f9;
+  --card:        #ffffff;
+  --nav-bg:      rgba(255,255,255,0.97);
+  --hero-bg:     linear-gradient(130deg,#edf5f9 0%,#fff 55%,#fff5f1 100%);
+  --sh-sm:       0 1px 4px rgba(24,55,71,.08);
+  --sh-md:       0 4px 18px rgba(24,55,71,.10),0 2px 6px rgba(24,55,71,.06);
+  --sh-lg:       0 12px 44px rgba(24,55,71,.15),0 4px 12px rgba(24,55,71,.08);
+  --r-sm:        8px;
+  --r-md:        14px;
+  --r-lg:        20px;
+  --r-pill:      100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1e2b; --fg: #e2eff5; --fg2: #8aa3b1;
+    --border: #1c3447; --pale: #0e1f2d; --card: #112130;
+    --nav-bg: rgba(12,30,43,0.97);
+    --hero-bg: linear-gradient(130deg,#0d2535 0%,#112130 55%,#1a160d 100%);
+    --blue-light: #0d2535;
+    --sh-sm: 0 1px 4px rgba(0,0,0,.35);
+    --sh-md: 0 4px 18px rgba(0,0,0,.4);
+    --sh-lg: 0 12px 44px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1e2b; --fg: #e2eff5; --fg2: #8aa3b1;
+  --border: #1c3447; --pale: #0e1f2d; --card: #112130;
+  --nav-bg: rgba(12,30,43,0.97);
+  --hero-bg: linear-gradient(130deg,#0d2535 0%,#112130 55%,#1a160d 100%);
+  --blue-light: #0d2535;
+  --sh-sm: 0 1px 4px rgba(0,0,0,.35);
+  --sh-md: 0 4px 18px rgba(0,0,0,.4);
+  --sh-lg: 0 12px 44px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+
+/* === BASE === */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Exo 2',Arial,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.15;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,60px);letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(22px,3.5vw,38px);font-weight:700;letter-spacing:-0.5px}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+button{font-family:'Exo 2',Arial,sans-serif}
+[hidden]{display:none!important}
+
+/* === LAYOUT === */
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* === NAV === */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:110;background:var(--nav-bg)}
+header{background:var(--nav-bg);border-bottom:1px solid var(--border);position:sticky;top:env(safe-area-inset-top,0px);z-index:100;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{display:flex;align-items:center;gap:6px;padding-block:10px}
+.logo{flex-shrink:0}
+.logo img{width:150px;height:auto}
+.nav-links{display:flex;align-items:center;gap:1px;flex:1;margin-left:14px;overflow:hidden}
+.nav-links a{font-size:12.5px;font-weight:600;color:var(--fg2);text-decoration:none;padding:6px 8px;border-radius:var(--r-sm);white-space:nowrap;transition:color .15s,background .15s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--blue-light)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.lang-sw{display:flex;gap:3px}
+.lang-sw button{font-size:11.5px;font-weight:700;padding:5px 9px;border:1.5px solid var(--border);border-radius:var(--r-pill);background:transparent;color:var(--fg2);cursor:pointer;transition:all .15s}
+.lang-sw button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lang-sw button:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--fg)}
+.mobile-nav{display:none;background:var(--nav-bg);border-top:1px solid var(--border)}
+.mobile-nav a{display:block;padding:13px 20px;font-size:15px;font-weight:600;color:var(--fg);border-bottom:1px solid var(--border)}
+.mobile-nav a:last-child{border-bottom:none}
+.mobile-nav a.active{color:var(--blue)}
+.mobile-langs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.mobile-langs button{font-size:13px;font-weight:700;padding:6px 12px;border:1.5px solid var(--border);border-radius:var(--r-pill);background:transparent;color:var(--fg2);cursor:pointer}
+.mobile-langs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:900px){.nav-links{display:none}.nav-right{display:none}.hamburger{display:flex;align-items:center}}
+.mobile-nav.open{display:block}
+
+/* === VIEWS === */
+.view{display:none}
+.view.active{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* === HERO === */
+.hero{background:var(--hero-bg)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:50px;padding-block:64px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:inline-block;width:28px;height:2px;background:var(--blue)}
+.hero-desc{font-size:17px;color:var(--fg2);margin-bottom:32px;line-height:1.75;max-width:48ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-media video{width:100%;border-radius:var(--r-lg);background:var(--ink);box-shadow:var(--sh-lg);max-height:460px;object-fit:cover}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:40px}}
+
+/* === BUTTONS === */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:var(--r-sm);padding:12px 22px;font:600 15px/1 'Exo 2',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s;white-space:nowrap}
+.btn:hover{background:var(--orange-h);text-decoration:none;color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--blue)}.btn.alt:hover{background:var(--blue-hover)}
+.btn.outline{background:transparent;border:2px solid var(--blue);color:var(--blue)}.btn.outline:hover{background:var(--blue);color:#fff}
+.btn.sm{font-size:13px;padding:9px 16px}
+.btn.wa-btn{background:#25d366}.btn.wa-btn:hover{background:#1dbe5a}
+
+/* === SECTIONS === */
+section{padding-block:52px}
+.pale-sec{background:var(--pale)}
+.sec-hdr{margin-bottom:36px}
+.sec-hdr h2{margin-bottom:8px}
+.sec-hdr p{color:var(--fg2);font-size:16px;margin:0}
+
+/* === CHAIN === */
+.chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:28px 0}
+.chain-item{display:flex;align-items:center;flex:1;min-width:140px}
+.chain-step{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-md);padding:18px 16px;text-align:center;font-weight:700;font-size:13.5px;flex:1;box-shadow:var(--sh-sm);line-height:1.4}
+.chain-step .num{display:block;font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase;margin-bottom:5px}
+.chain-arrow{color:var(--fg2);font-size:18px;padding:0 6px;flex-shrink:0}
+@media(max-width:580px){.chain{flex-direction:column;align-items:stretch}.chain-arrow{transform:rotate(90deg);text-align:center;padding:3px 0}}
+
+/* === OPPORTUNITIES === */
+.opps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.opp-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-md);padding:28px;box-shadow:var(--sh-sm)}
+.opp-card h3{font-size:19px;margin-bottom:10px}
+.opp-card p{color:var(--fg2);font-size:14.5px;margin-bottom:18px}
+@media(max-width:580px){.opps{grid-template-columns:1fr}}
+
+/* === PRODUCT GRID === */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.tile{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.tile:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
+.tile-imgwrap{position:relative;overflow:hidden;cursor:pointer;background:var(--pale);border-radius:var(--r-md) var(--r-md) 0 0}
+.tile img.cover{width:100%;height:220px;object-fit:contain;background:var(--pale);transition:transform .3s}
+.tile:hover .tile-imgwrap img.cover{transform:scale(1.04)}
+.tile-body{padding:16px 16px 20px;flex:1;display:flex;flex-direction:column;gap:8px}
+.tile h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.35}
+.tile .ref{font-size:11.5px;color:var(--fg2);font-family:monospace;letter-spacing:.5px}
+.tile-actions{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap;padding-top:4px}
+details{font-size:13.5px;color:var(--fg2)}
+details summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:12.5px;padding:3px 0;list-style:none;display:flex;align-items:center;gap:5px}
+details summary::before{content:'▶';font-size:8px;transition:transform .18s}
+details[open] summary::before{transform:rotate(90deg)}
+details summary::-webkit-details-marker{display:none}
+.tile-gallery{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tile-gallery img{width:52px;height:52px;object-fit:contain;background:var(--pale);border-radius:6px;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.tile-gallery img:hover{border-color:var(--blue)}
+
+/* === FILTER === */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.fpill{font-size:13px;font-weight:600;padding:7px 16px;border:1.5px solid var(--border);border-radius:var(--r-pill);background:transparent;color:var(--fg2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.fpill:hover{border-color:var(--blue);color:var(--blue)}
+.fpill.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* === VIDEOS === */
+.vtile{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.vtile video{width:100%;background:var(--ink);display:block;max-height:300px}
+.vtile-title{padding:14px 16px;font-weight:700;font-size:14.5px}
+
+/* === FORM === */
+.form-wrap{max-width:660px}
+.form-wrap form{display:grid;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--fg)}
+input,select,textarea{font:15px/1.5 'Exo 2',sans-serif;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;background:var(--bg);color:var(--fg);width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,110,150,.15)}
+.check-row{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;cursor:pointer}
+.check-row input[type=checkbox]{width:auto;flex-shrink:0;margin-top:3px;accent-color:var(--blue)}
+.hp{display:none}
+.form-msg{border-radius:var(--r-sm);padding:14px;font-weight:600;font-size:14px;display:none}
+.form-msg.ok{display:block;background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+.form-msg.err{display:block;background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+
+/* === MODAL === */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:var(--r-lg);max-width:780px;width:100%;max-height:92vh;overflow-y:auto;position:relative;transform:scale(.95);transition:transform .2s}
+.modal-bg.open .modal{transform:scale(1)}
+.modal-close{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:20px;z-index:10;transition:background .15s}
+.modal-close:hover{background:rgba(0,0,0,.8)}
+.modal-main-img{width:100%;max-height:430px;object-fit:contain;background:var(--pale);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.modal-thumbs{display:flex;gap:7px;overflow-x:auto;padding:12px 18px;border-bottom:1px solid var(--border)}
+.modal-thumbs img{width:62px;height:62px;object-fit:contain;background:var(--pale);border-radius:7px;cursor:pointer;flex-shrink:0;border:2.5px solid transparent;transition:border-color .15s}
+.modal-thumbs img.active{border-color:var(--blue)}
+.modal-body{padding:22px 24px}
+.modal-body h2{font-size:21px;margin-bottom:5px}
+.modal-ref{font-size:12.5px;color:var(--fg2);font-family:monospace;margin-bottom:14px}
+.modal-details{white-space:pre-line;font-size:14px;color:var(--fg2);line-height:1.9;margin-bottom:20px;direction:rtl;text-align:right;font-family:Arial,sans-serif}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* === ABOUT GRID === */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.feat-list{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:11px}
+.feat-list li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px}
+.feat-list li::before{content:'✓';display:flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--blue-light);color:var(--blue);border-radius:50%;font-size:11px;font-weight:800;flex-shrink:0;margin-top:3px}
+
+/* === CONTACT INFO === */
+.contact-chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.contact-chip{display:flex;align-items:center;gap:8px;background:var(--pale);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:10px 18px;font-weight:600;font-size:15px}
+.contact-chip svg{width:18px;height:18px;fill:var(--blue);flex-shrink:0}
+
+/* === FOOTER === */
+footer{background:var(--ink);color:rgba(255,255,255,.88);padding-block:52px}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:32px}
+footer h4{color:#fff;font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin:0 0 14px}
+footer a{color:rgba(255,255,255,.65);display:block;margin-bottom:8px;font-size:13.5px;text-decoration:none;transition:color .15s}
+footer a:hover{color:#fff}
+.footer-brand img{width:85px;margin-bottom:12px;opacity:.85}
+.footer-brand p{font-size:13.5px;color:rgba(255,255,255,.55);line-height:1.65;margin:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:rgba(255,255,255,.35)}
+.footer-bottom a{color:rgba(255,255,255,.35);display:inline}
+@media(max-width:700px){.footer-inner{grid-template-columns:1fr;gap:24px}.footer-bottom{flex-direction:column;align-items:flex-start}}
+
+/* === WHATSAPP FLOAT === */
+.wa-float{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));right:calc(22px + env(safe-area-inset-right,0px));background:#25d366;color:#fff;border-radius:var(--r-pill);padding:13px 18px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:var(--sh-lg);z-index:90;transition:transform .15s,background .15s}
+.wa-float:hover{transform:scale(1.06);background:#1dbe5a;color:#fff;text-decoration:none}
+.wa-float svg{width:21px;height:21px;fill:#fff;flex-shrink:0}
+
+/* === UTILITY === */
+.muted{color:var(--fg2);font-size:13.5px}
+.mt-32{margin-top:32px}
+.mb-20{margin-bottom:20px}
+.ctr{text-align:center}
+input[type=checkbox]{width:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav class="wrap" aria-label="Navigation principale">
+    <a class="logo" href="#home" onclick="nav('home')">
+      <img src="assets/logo.jpg" alt="ZD RETAIL">
+    </a>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="nav-right">
+      <div class="lang-sw" id="langSw"></div>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu" onclick="toggleMobile()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-langs" id="mobileLangs"></div>
+    <div id="mobileLinks"></div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div class="view" id="view-home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="eyebrow" id="h-eyebrow"></p>
+          <h1 id="h-headline"></h1>
+          <p class="hero-desc" id="h-intro"></p>
+          <div class="hero-actions" id="h-actions"></div>
+        </div>
+        <div class="hero-media">
+          <video id="heroVideo" controls playsinline preload="none"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="sec-hdr">
+        <h2 id="h-model-title"></h2>
+      </div>
+      <div class="chain" id="h-chain"></div>
+      <div class="opps" id="h-opps"></div>
+    </section>
+
+    <section class="pale-sec">
+      <div class="wrap">
+        <div class="sec-hdr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+          <h2 id="h-coll-title"></h2>
+          <a id="h-coll-link" class="btn alt sm" href="#collections" onclick="nav('collections')"></a>
+        </div>
+        <div class="grid" id="h-products"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-hdr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+          <h2 id="h-vid-title"></h2>
+          <a id="h-vid-link" class="btn outline sm" href="#videos" onclick="nav('videos')"></a>
+        </div>
+        <div class="grid" id="h-videos"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="view" id="view-about">
+    <section class="hero" style="padding:0">
+      <div class="wrap" style="padding-block:52px">
+        <h1 id="ab-title"></h1>
+        <div class="about-grid">
+          <div>
+            <div class="sec-hdr"><h2 id="ab-model-title"></h2></div>
+            <p id="ab-intro"></p>
+            <div class="chain" id="ab-chain"></div>
+            <ul class="feat-list" id="ab-feats"></ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap" id="ab-actions"></div>
+          </div>
+          <div>
+            <video id="aboutVideo" controls playsinline preload="none" style="width:100%;border-radius:var(--r-lg);background:var(--ink);box-shadow:var(--sh-lg)"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pale-sec">
+      <div class="wrap">
+        <div class="sec-hdr"><h2 id="ab-opp-title"></h2></div>
+        <div class="opps" id="ab-opps"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONCEPT -->
+  <div class="view" id="view-concept">
+    <section class="wrap" style="padding-block:52px">
+      <h1 id="co-title"></h1>
+      <div class="about-grid">
+        <div>
+          <p id="co-intro"></p>
+          <div class="chain" id="co-chain"></div>
+          <ul class="feat-list" id="co-feats"></ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap" id="co-actions"></div>
+        </div>
+        <div>
+          <video id="conceptVideo" controls playsinline preload="none" style="width:100%;border-radius:var(--r-lg);background:var(--ink);box-shadow:var(--sh-lg)"></video>
+        </div>
+      </div>
+    </section>
+    <section class="pale-sec">
+      <div class="wrap">
+        <div class="sec-hdr"><h2 id="co-opp-title"></h2></div>
+        <div class="opps" id="co-opps"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <div class="view" id="view-collections">
+    <section class="wrap" style="padding-block:52px">
+      <div class="sec-hdr"><h2 id="cl-title"></h2></div>
+      <div class="filter" id="cl-filter"></div>
+      <div class="grid" id="cl-grid"></div>
+    </section>
+  </div>
+
+  <!-- AMBASSADORS -->
+  <div class="view" id="view-amb">
+    <section class="wrap" style="padding-block:52px">
+      <h1 id="am-title"></h1>
+      <div class="about-grid">
+        <div>
+          <p id="am-desc"></p>
+          <div class="contact-chips" id="am-chips"></div>
+          <div class="form-wrap" id="am-formwrap">
+            <div class="form-msg" id="am-msg"></div>
+            <form id="amForm" novalidate></form>
+          </div>
+        </div>
+        <div>
+          <video id="ambVideo" controls playsinline preload="none" style="width:100%;border-radius:var(--r-lg);background:var(--ink);box-shadow:var(--sh-lg)"></video>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PARTNER -->
+  <div class="view" id="view-partner">
+    <section class="wrap" style="padding-block:52px">
+      <h1 id="pa-title"></h1>
+      <div class="about-grid">
+        <div>
+          <p id="pa-desc"></p>
+          <div class="contact-chips" id="pa-chips"></div>
+          <div class="form-wrap">
+            <div class="form-msg" id="pa-msg"></div>
+            <form id="paForm" novalidate></form>
+          </div>
+        </div>
+        <div>
+          <video id="partnerVideo" controls playsinline preload="none" style="width:100%;border-radius:var(--r-lg);background:var(--ink);box-shadow:var(--sh-lg)"></video>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="view" id="view-videos">
+    <section class="wrap" style="padding-block:52px">
+      <div class="sec-hdr"><h2 id="vi-title"></h2></div>
+      <div class="grid" id="vi-grid"></div>
+      <div class="mt-32" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a id="vi-fb" class="btn alt" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61585360307325">Facebook · دوّر الدولاب</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="view" id="view-contact">
+    <section class="wrap" style="padding-block:52px">
+      <h1 id="ct-title"></h1>
+      <div class="contact-chips" id="ct-chips"></div>
+      <div class="form-wrap">
+        <div class="form-msg" id="ct-msg"></div>
+        <form id="ctForm" novalidate></form>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="view" id="view-privacy">
+    <section class="wrap" style="padding-block:52px;max-width:720px">
+      <h1 id="pr-title"></h1>
+      <p id="pr-text"></p>
+      <p><a href="mailto:commercial@zd-retail.com">commercial@zd-retail.com</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand.png" alt="دوّر الدولاب">
+        <p>ZD RETAIL · دوّر الدولاب</p>
+        <p id="f-desc" style="margin-top:8px"></p>
+      </div>
+      <div>
+        <h4 id="f-nav-title"></h4>
+        <div id="f-nav"></div>
+      </div>
+      <div>
+        <h4 id="f-contact-title"></h4>
+        <a href="tel:+21653823826">+216 53 823 826</a>
+        <a href="mailto:commercial@zd-retail.com">commercial@zd-retail.com</a>
+        <a href="https://www.facebook.com/profile.php?id=61585360307325" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://wa.me/21653823826" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="f-year"></span> ZD RETAIL</span>
+      <a href="#privacy" id="f-privacy" onclick="nav('privacy')"></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/21653823826" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  WhatsApp
+</a>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+    <img class="modal-main-img" id="modalMainImg" src="" alt="">
+    <div class="modal-thumbs" id="modalThumbs"></div>
+    <div class="modal-body">
+      <h2 id="modalName"></h2>
+      <div class="modal-ref" id="modalRef"></div>
+      <div class="modal-details" id="modalDetails" lang="ar"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const WA = 'https://wa.me/21653823826';
+const FB = 'https://www.facebook.com/profile.php?id=61585360307325';
+
+const PRODUCTS = [
+  {fr:"Sweat long à capuche",en:"Long hoodie",ar:"سويت طويل بكابيشون وجيوب",ref:"LAHVET78",details:"الالوان: سكري  | اسود  | رمادي  | وردي\nالمقاسات: S | M | L | XL | XXL\nالتفاصيل: قماش مُوبر",cat:"fashion",images:["products/v2-01-0.webp","products/v2-01-1.webp","products/v2-01-2.webp"]},
+  {fr:"Serviettes microfibre cœurs et cercles",en:"Microfiber heart & circle towels",ar:"بشكير حمّام بنقشة قلوب ودائرات",ref:"ZMPSE55",details:"أزرق ملكي\nروز فوشيا\nبوردو\nرمادي غامق\nالتفاصيل: قماش من الألياف الدقيقة – ناعم وعالي الامتصاص – 2 قطع\nالأبعاد: 145×80 سم | 80×50 سم",cat:"bath",images:["products/v2-02-0.webp","products/v2-02-1.webp","products/v2-02-2.webp","products/v2-02-3.webp","products/v2-02-4.webp","products/v2-02-5.webp","products/v2-02-6.webp"]},
+  {fr:"Serviettes coton cœurs et cercles",en:"Cotton heart & circle towels",ar:"بشكير حمّام بنقشة قلوب ودائرات",ref:"ITSPSE19",details:"وردي فاتح\nأخضر\nالتفاصيل: قماش قطني وبري، ماص وناعم الملمس – 2 قطع\nالأبعاد: 150×90 سم | 90×45 سم",cat:"bath",images:["products/v2-03-0.webp","products/v2-03-1.webp","products/v2-03-2.webp","products/v2-03-3.webp","products/v2-03-4.webp"]},
+  {fr:"Peignoir de bain",en:"Bathrobe",ar:"برنس حمّام",ref:"ZMCAB37",details:"رمادي غامق\nوردي فاقع\nالتفاصيل: ياقة عريضة ومتقاطعة وحزام يتربط على الوسط\nالمقاسات: مقاس موحد",cat:"bath",images:["products/v2-04-0.webp","products/v2-04-1.webp","products/v2-04-2.webp","products/v2-04-3.webp","products/v2-04-4.webp"]},
+  {fr:"Peignoir de bain coton",en:"Cotton bathrobe",ar:"برنوس حمّام",ref:"ITSCAB19",details:"الألوان: ليلا و رمادي\nالمقاسات: مقاس موحد\nالتفاصيل: قماش قطني وبري، ماص وناعم الملمس",cat:"bath",images:["products/v2-05-0.webp","products/v2-05-1.webp","products/v2-05-2.webp","products/v2-05-3.webp"]},
+  {fr:"Robe de chambre géométrique",en:"Geometric dressing gown",ar:"روب دو شمبر بنقشة هندسيّة",ref:"ZMRDC40",details:"أحمر وأبيض\nوردي وأبيض\nرمادي وأبيض\nالمقاسات: مقاس موحد | التفاصيل: قماش \"بولار\"",cat:"fashion",images:["products/v2-06-0.webp","products/v2-06-1.webp","products/v2-06-2.webp","products/v2-06-3.webp","products/v2-06-4.webp","products/v2-06-5.webp","products/v2-06-6.webp"]},
+  {fr:"Sweat à capuche",en:"Hoodie",ar:"سويت بكابيشون",ref:"LAHVET79",details:"ليلا وردي\nليلا مزرّق\nالمقاسات: S | M | L | XL | XXL\nالتفاصيل: كابيشون برباط وجيب من قدّام",cat:"fashion",images:["products/v2-07-0.webp","products/v2-07-1.webp","products/v2-07-2.webp","products/v2-07-3.webp","products/v2-07-4.webp"]},
+  {fr:"Débardeur col V",en:"V-neck tank top",ar:"ديباردور سادة برقبة V",ref:"COCSVT76",details:"بنّي\nأكحل\nأبيض\nالألوان: بنّي | أبيض | أكحل\nالمقاسات: مقاس موحد\nالتفاصيل: قماش 100% قطني",cat:"underwear",images:["products/v2-08-0.webp","products/v2-08-1.webp","products/v2-08-2.webp","products/v2-08-3.webp","products/v2-08-4.webp","products/v2-08-5.webp","products/v2-08-6.webp"]},
+  {fr:"Ensemble débardeur et slip",en:"Tank top & briefs set",ar:"طقم مريول وسليب",ref:"COCSVT77",details:"بلو مارين بفيونكات حمر\nأحمر مزهّر\nالمقاسات: S | M | L | XL | XXL\nالتفاصيل: قماش مريح وناعم",cat:"underwear",images:["products/v2-09-0.webp","products/v2-09-1.webp","products/v2-09-2.webp","products/v2-09-3.webp","products/v2-09-4.webp","products/v2-09-5.webp","products/v2-09-6.webp","products/v2-09-7.webp"]},
+  {fr:"Robe de chambre rouge",en:"Red dressing gown",ar:"روب دو شمبر حمراء",ref:"ZMRDC40",details:"اللون: أحمر\nالمقاسات: مقاس موحد\nالتفاصيل: قماش \"بولار\"",cat:"fashion",images:["products/v2-10-0.webp","products/v2-10-1.webp","products/v2-10-2.webp","products/v2-10-3.webp","products/v2-10-4.webp","products/v2-10-5.webp"]},
+  {fr:"Robe de chambre fleurie",en:"Floral dressing gown",ar:"روب دو شمبر مزهّرة",ref:"ZMRDC40",details:"اللون: أرضيّة فاتحة بزهر وردي وأحمر\nالمقاسات: مقاس موحد\nالتفاصيل: قماش \"بولار\"",cat:"fashion",images:["products/v2-11-0.webp","products/v2-11-1.webp","products/v2-11-2.webp","products/v2-11-3.webp","products/v2-11-4.webp","products/v2-11-5.webp","products/v2-11-6.webp"]},
+  {fr:"Foulard uni – tons neutres",en:"Plain scarf – neutral tones",ar:"فولار حجاب سادة",ref:"ITSVFF57",details:"فولار بلون واحد، متوفّر في برشة ألوان\nالتفاصيل: قماش مريح وكثيف\nبنّي غامق | كاميل | بيج | كريمي",cat:"fashion",images:["products/v2-12-0.webp","products/v2-12-1.webp","products/v2-12-2.webp","products/v2-12-3.webp","products/v2-12-4.webp"]},
+  {fr:"Foulard uni – tons verts et roses",en:"Plain scarf – green & pink tones",ar:"فولار حجاب سادة",ref:"ITSVFF57",details:"فولار بلون واحد، متوفّر في برشة ألوان\nأخضر غامق | أخضر فاتح | خمري | وردي | وردي غباري",cat:"fashion",images:["products/v2-13-0.webp","products/v2-13-1.webp","products/v2-13-2.webp","products/v2-13-3.webp","products/v2-13-4.webp","products/v2-13-5.webp"]},
+  {fr:"Foulard uni – tons bleus et gris",en:"Plain scarf – blue & grey tones",ar:"فولار حجاب سادة",ref:"ITSVFF57",details:"رمادي غامق | رمادي فاتح | أزرق جينز | أزرق | أزرق سماوي",cat:"fashion",images:["products/v2-14-0.webp","products/v2-14-1.webp","products/v2-14-2.webp","products/v2-14-3.webp","products/v2-14-4.webp","products/v2-14-5.webp"]},
+  {fr:"Chaussettes courtes",en:"Ankle socks",ar:"كلاست قصيرة",ref:"KINCHS22",details:"الألوان: أبيض | أكحل | رمادي\nالمقاسات: مقاس واحد\nالموديل: سادة وموديلات بنقوش خفيفة",cat:"socks",images:["products/v2-15-0.webp","products/v2-15-1.webp","products/v2-15-2.webp","products/v2-15-3.webp"]},
+  {fr:"Chaussettes longues",en:"Long socks",ar:"كلاست طوال",ref:"KINCHS20/4",details:"الألوان: أبيض | أكحل\nالمقاسات: مقاس واحد\nالموديل: سادة وموديلات بخطوط من فوق",cat:"socks",images:["products/v2-16-0.webp","products/v2-16-1.webp","products/v2-16-2.webp","products/v2-16-3.webp"]},
+  {fr:"Chaussettes enfant",en:"Kids socks",ar:"كلاست صغار قصيرة",ref:"KINCHS25",details:"من 2 إلى 4 سنين\nمن 4 إلى 6 سنين\nمن 6 إلى 8 سنين\nمن 8 إلى 10 سنين\nمن 10 إلى 12 سنة\nاللون: أبيض | الموديل: سادة",cat:"socks",images:["products/v2-17-0.webp","products/v2-17-1.webp"]},
+  {fr:"Chaussettes classiques homme",en:"Classic men's socks",ar:"كلاست رجالي كلاسيك",ref:"KINCHS21",details:"الألوان: أكحل ورمادي غامق\nالمقاسات: مقاس واحد\nالموديل: ساق طويلة",cat:"socks",images:["products/v2-18-0.webp","products/v2-18-1.webp","products/v2-18-2.webp"]},
+  {fr:"Chaussettes invisibles",en:"Invisible socks",ar:"كلاست مخفيّة",ref:"KINCHS23",details:"الألوان: رمادي، أكحل وأبيض\nالمقاسات: مقاس واحد\nالموديل: قصّة قصيرة ومفتوحة من فوق",cat:"socks",images:["products/v2-19-0.webp","products/v2-19-1.webp","products/v2-19-2.webp"]},
+  {fr:"Boxer homme",en:"Men's boxer",ar:"بوكسر رجالي",ref:"ROYBOX33",details:"الألوان: أزرق، بلو مارين، بوردو وأكحل\nالمقاسات: S | M | L | XL | XXL\nالتفاصيل: قماش 100% قطني",cat:"underwear",images:["products/v2-20-0.webp","products/v2-20-1.webp"]},
+  {fr:"Lot de 3 serviettes microfibre",en:"Set of 3 microfiber towels",ar:"3 فوطات بنقشة قلوب ودائرات",ref:"ZMSDM39",details:"أحمر | رمادي | أزرق ملكي\nالتفاصيل: قماش من الألياف الدقيقة – ناعم وعالي الامتصاص\nالأبعاد: 80×50 سم",cat:"bath",images:["products/v2-21-0.webp","products/v2-21-1.webp"]},
+  {fr:"Lot de 5 petites serviettes microfibre",en:"Set of 5 small microfiber towels",ar:"5 فوطات صغار بنقشة قلوب ودائرات",ref:"ZMSDM36",details:"أحمر | بنفسجي | رمادي | روز فوشيا | أزرق ملكي\nالأبعاد: 30×30 سم\nالتفاصيل: قماش من الألياف الدقيقة – ناعم وعالي الامتصاص",cat:"bath",images:["products/v2-22-0.webp","products/v2-22-1.webp"]},
+  {fr:"Lot de 5 petites serviettes cœurs",en:"Set of 5 small heart towels",ar:"5 فوطات صغار بنقشة قلوب",ref:"ITSSMD18",details:"أخضر نعناعي | أحمر | بيج | بنفسجي | وردي فاتح\nالأبعاد: 30×30 سم\nالتفاصيل: حاشية مزوّقة بقلوب ودائرات",cat:"bath",images:["products/v2-23-0.webp","products/v2-23-1.webp","products/v2-23-2.webp"]},
+  {fr:"Couverture à carreaux",en:"Checked blanket",ar:"دفاية",ref:"ITSARM13",details:"أزرق سماوي\nأحمر وأبيض ورمادي\nالنقشة: نقشة كارو بألوان مختلفة\nالأبعاد: 210×200 سم",cat:"home",images:["products/v2-24-0.webp","products/v2-24-1.webp"]},
+  {fr:"Couverture géométrique",en:"Geometric blanket",ar:"بطّانية بنقشة هندسيّة",ref:"ZMCOU38",details:"النقشة: مثلّثات بالروز السلموني والرمادي والأكحل\nالتفاصيل: نسيج مُدفِّئ وعازل",cat:"home",images:["products/v2-25-0.webp","products/v2-25-1.webp"]},
+  {fr:"Couverture Paris",en:"Paris blanket",ar:"بطّانية بنقشة باريس",ref:"ZMCOU38",details:"النقشة: برج إيفل وزهر أحمر على أرضيّة فاتحة\nالتفاصيل: نسيج مُدفِّئ وعازل",cat:"home",images:["products/v2-26-0.webp","products/v2-26-1.webp"]},
+  {fr:"Jeté rayé à franges",en:"Striped fringed throw",ar:"لحاف مخطّط بالشراشب",ref:"RKJET45",details:"النقشة: لون كاميل بخطوط فاتحة وشراشب على الطرف\nالتفاصيل: 100% قطني",cat:"home",images:["products/v2-27-0.webp","products/v2-27-1.webp"]},
+  {fr:"Tapis rectangulaires",en:"Rectangular rugs",ar:"زرابي مستطيلة",ref:"ITSARM14",details:"بيج بنقشة هندسيّة\nمعيّنات ملوّنة\nنقشة ريش\nالأبعاد: 210×150 سم",cat:"home",images:["products/v2-28-0.webp","products/v2-28-1.webp","products/v2-28-2.webp"]},
+  {fr:"Tapis de bain",en:"Bath mats",ar:"زرابي حمام بنقشات مختلفة",ref:"ITSARM16",details:"النقشة: ورق وخطوط ورخام\nالأبعاد: 98×55 سم | 55×48 سم",cat:"home",images:["products/v2-29-0.webp","products/v2-29-1.webp"]},
+  {fr:"Tapis de cuisine",en:"Kitchen mats",ar:"زرابي كوجينة",ref:"ITSARM15",details:"النقشة: رسمة مواعن وكتابة وإطارات مختلفة\nالأبعاد: 140×50 سم | 50×70 سم",cat:"home",images:["products/v2-30-0.webp","products/v2-30-1.webp"]},
+  {fr:"Foulard imprimé",en:"Printed scarf",ar:"فولار حجاب منقوش",ref:"ITSVFF57",details:"نقشات وألوان على اختيارك\nفولار منقوش، متوفّر في ألوان ورسومات مختلفة\nالتفاصيل: قماش مريح",cat:"fashion",images:["products/v2-31-0.webp","products/v2-31-1.webp","products/v2-31-2.webp"]}
+];
+
+const VIDEOS = [
+  {fr:"Qui sommes-nous ?",ar:"أحنا شكون ؟",en:"Who are we?",file:"videos/video-1.mp4",poster:"videos/video-1.jpg"},
+  {fr:"Devenir ambassadrice",ar:"الخدمة كيفاش",en:"Become an ambassador",file:"videos/video-2.mp4",poster:"videos/video-2.jpg"},
+  {fr:"Notre fonctionnement",ar:"كيفاش نخدمو",en:"How we work",file:"videos/video-3.mp4",poster:"videos/video-3.jpg"},
+  {fr:"Le budget du quotidien",ar:"برشى مصروف",en:"Everyday expenses",file:"videos/video-4.mp4",poster:"videos/video-4.jpg"},
+  {fr:"Découvrir nos produits",ar:"تحب تشري منتجاتنا ؟",en:"Discover our products",file:"videos/video-5.mp4",poster:"videos/video-5.jpg"}
+];
+
+/* ===================== I18N ===================== */
+let LANG = 'fr';
+
+const T = {
+  nav: {
+    home:   {fr:'Accueil',ar:'الرئيسية',en:'Home'},
+    about:  {fr:'À propos',ar:'شكون نحنا',en:'About'},
+    concept:{fr:'Notre concept',ar:'كيفاش نخدمو',en:'Our concept'},
+    collections:{fr:'Collections',ar:'المنتوجات',en:'Collections'},
+    amb:    {fr:'Ambassadrices',ar:'السفيرات',en:'Ambassadors'},
+    partner:{fr:'Partenaires',ar:'الشركاء',en:'Partners'},
+    videos: {fr:'Vidéos',ar:'الفيديوهات',en:'Videos'},
+    contact:{fr:'Contact',ar:'اتصل بينا',en:'Contact'}
+  },
+  intro:    {fr:'ZD RETAIL rapproche les producteurs tunisiens des consommateurs à travers un réseau d\'ambassadrices indépendantes.',ar:'ZD RETAIL تقرّب المنتوج التونسي للحرفاء عن طريق شبكة من السفيرات المستقلات.',en:'ZD RETAIL connects Tunisian producers with consumers through a network of independent ambassadors.'},
+  headline: {fr:'Valoriser le savoir-faire tunisien. Créer de nouvelles opportunités.',ar:'نثمّنوا المنتوج التونسي ونخلقوا فرص جديدة.',en:'Celebrating Tunisian craftsmanship. Creating new opportunities.'},
+  model:    {fr:'Notre modèle de distribution',ar:'كيفاش نخدمو',en:'Our distribution model'},
+  oneModel: {fr:'Un modèle, deux opportunités',ar:'فكرة واحدة، فرصتين',en:'One model, two opportunities'},
+  producers:{fr:'Producteurs tunisiens',ar:'المصنّعين التوانسة',en:'Tunisian producers'},
+  ambassadors:{fr:'Ambassadrices',ar:'السفيرات',en:'Ambassadors'},
+  consumers:{fr:'Consommateurs',ar:'الحرفاء',en:'Consumers'},
+  amb:      {fr:'Devenir ambassadrice',ar:'ولّي سفيرة معانا',en:'Become an ambassador'},
+  partner:  {fr:'Devenir partenaire',ar:'ولّي شريك معانا',en:'Become a partner'},
+  coll:     {fr:'Découvrez nos collections',ar:'اكتشف منتوجاتنا',en:'Discover our collections'},
+  viewAll:  {fr:'Voir tout',ar:'شوف الكل',en:'View all'},
+  videos:   {fr:'ZD RETAIL en vidéo',ar:'اكتشفنا بالفيديو',en:'ZD RETAIL on video'},
+  seeAll:   {fr:'Voir toutes les vidéos',ar:'شوف كل الفيديوهات',en:'See all videos'},
+  details:  {fr:'Caractéristiques et photos',ar:'التفاصيل والتصاور',en:'Details and photos'},
+  orderWa:  {fr:'Commander sur WhatsApp',ar:'اطلب على واتساب',en:'Order on WhatsApp'},
+  infoWa:   {fr:'Infos sur WhatsApp',ar:'معلومات على واتساب',en:'Info on WhatsApp'},
+  ambDesc:  {fr:'Développez votre activité depuis chez vous, découvrez nos collections et bénéficiez d\'un accompagnement commercial.',ar:'ابدئي مشروعك من دارك واكتشفي منتوجاتنا مع مرافقة تجارية.',en:'Build your business from home, discover our collections and receive commercial support.'},
+  partDesc: {fr:'Valorisez vos productions et explorez de nouveaux canaux de distribution.',ar:'ثمّن منتوجاتك واكتشف طرق توزيع جديدة.',en:'Showcase your products and explore new distribution channels.'},
+  ambLong:  {fr:'Contactez-nous, découvrez le concept avec une conseillère, puis développez votre activité à votre rythme.',ar:'اتصل بينا، اكتشف الفكرة مع مستشارة وابدأ مشروعك على راحتك.',en:'Contact us, learn about the concept with an adviser and build your business at your own pace.'},
+  partLong: {fr:'Vous êtes producteur ou importateur ? Rejoignez notre réseau de distribution et atteignez de nouveaux marchés.',ar:'هل أنت منتج أو مستورد؟ انضم إلى شبكة توزيعنا واكتشف أسواقاً جديدة.',en:'Are you a producer or importer? Join our distribution network and reach new markets.'},
+  contactTitle:{fr:'Contact',ar:'اتصل بينا',en:'Contact'},
+  privacy:  {fr:'Confidentialité',ar:'الخصوصية',en:'Privacy'},
+  privacyText:{fr:'Les données du formulaire sont utilisées pour répondre à votre demande uniquement. Pour toute question ou demande de suppression, contactez-nous à l\'adresse ci-dessous.',ar:'نستعملوا معلومات المطلب باش نجاوبوك فقط. لأي سؤال اتصل بينا على العنوان التالي.',en:'Form data is used only to respond to your request. For any questions or deletion requests, contact us at the address below.'},
+  cats: {
+    all:      {fr:'Tout',ar:'الكل',en:'All'},
+    socks:    {fr:'Chaussettes',ar:'كلاست',en:'Socks'},
+    underwear:{fr:'Sous-vêtements',ar:'ملابس داخلية',en:'Underwear'},
+    bath:     {fr:'Linge de bain',ar:'حاجات الحمام',en:'Bath linen'},
+    home:     {fr:'Maison',ar:'حاجات الدار',en:'Home textiles'},
+    fashion:  {fr:'Accessoires mode',ar:'إكسسوارات',en:'Fashion accessories'}
+  },
+  fields: {
+    name:    {fr:'Nom et prénom',ar:'الاسم واللقب',en:'Full name'},
+    phone:   {fr:'Téléphone',ar:'التليفون',en:'Phone'},
+    email:   {fr:'Email',ar:'الإيميل',en:'Email'},
+    city:    {fr:'Ville / Gouvernorat',ar:'المدينة والولاية',en:'City / Region'},
+    company: {fr:'Raison sociale',ar:'اسم الشركة',en:'Company'},
+    time:    {fr:'Créneau de rappel',ar:'وقت الاتصال',en:'Preferred callback time'},
+    message: {fr:'Message (optionnel)',ar:'رسالتك',en:'Message (optional)'},
+    send:    {fr:'Envoyer',ar:'ابعث',en:'Send'},
+    consent: {fr:'J\'accepte le traitement de mes données pour répondre à ma demande.',ar:'نوافق على استعمال معلوماتي للإجابة على مطلبي.',en:'I agree to the processing of my data to respond to my request.'},
+    required:{fr:'Ce champ est requis.',ar:'هذا الحقل مطلوب.',en:'This field is required.'}
+  },
+  formOk:   {fr:'Votre message va s\'ouvrir dans WhatsApp. Merci !',ar:'رسالتك هتفتح في واتساب. يعطيك الصحة!',en:'Your message will open in WhatsApp. Thank you!'},
+  formErr:  {fr:'Veuillez remplir les champs obligatoires.',ar:'يرجى تعبئة الحقول المطلوبة.',en:'Please fill in the required fields.'},
+  feats: {
+    fr:['Produits tunisiens de qualité','Réseau d\'ambassadrices indépendantes','Commande directe via WhatsApp','Livraison partout en Tunisie'],
+    ar:['منتوجات تونسية بجودة عالية','شبكة من السفيرات المستقلات','طلب مباشر عبر واتساب','توصيل في كامل أرجاء تونس'],
+    en:['Quality Tunisian products','Network of independent ambassadors','Direct order via WhatsApp','Delivery across Tunisia']
+  },
+  navTitle:   {fr:'Navigation',ar:'التنقل',en:'Navigation'},
+  contactInfo:{fr:'Contact',ar:'التواصل',en:'Contact'},
+  close:      {fr:'Fermer',ar:'أغلق',en:'Close'}
+};
+
+function t(key) {
+  const obj = key.split('.').reduce((o, k) => o && o[k], T);
+  if (!obj) return key;
+  return obj[LANG] || obj['fr'] || key;
+}
+
+function tObj(obj) {
+  if (!obj) return '';
+  return obj[LANG] || obj['fr'] || '';
+}
+
+function waLink(msg) {
+  return WA + '?text=' + encodeURIComponent(msg);
+}
+
+function productWaMsg(p) {
+  const name = tObj(p);
+  return t('orderWa') + ' — ' + p.ref + ' — ' + name;
+}
+
+/* ===================== ROUTING ===================== */
+const VIEWS = ['home','about','concept','collections','amb','partner','videos','contact','privacy'];
+let currentView = 'home';
+let currentCat = 'all';
+
+function nav(view) {
+  if (!VIEWS.includes(view)) view = 'home';
+  currentView = view;
+  history.pushState(null, '', '#' + view);
+  renderView(view);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  document.getElementById('mobileNav').classList.remove('open');
+  updateNavActive();
+}
+
+window.addEventListener('popstate', () => {
+  const hash = location.hash.replace('#', '') || 'home';
+  currentView = VIEWS.includes(hash) ? hash : 'home';
+  renderView(currentView);
+  updateNavActive();
+  window.scrollTo({top: 0});
+});
+
+function updateNavActive() {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === currentView);
+  });
+}
+
+/* ===================== MOBILE MENU ===================== */
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+/* ===================== LANGUAGE ===================== */
+function setLang(lang) {
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  try { localStorage.setItem('zd-lang', lang); } catch(e) {}
+  renderAll();
+}
+
+/* ===================== RENDER HELPERS ===================== */
+function setVideo(el, videoData) {
+  if (!el || !videoData) return;
+  el.src = 'assets/' + videoData.file;
+  if (videoData.poster) el.poster = 'assets/' + videoData.poster;
+}
+
+function renderProductCard(p, featured) {
+  const name = tObj(p);
+  const img = p.images[0] ? 'assets/' + p.images[0] : '';
+  const idx = PRODUCTS.indexOf(p);
+  const galleryHtml = p.images.slice(1, 5).map((im, i) =>
+    `<img loading="lazy" src="assets/${im}" alt="${name}" onclick="openModal(${idx},${i+1})">`
+  ).join('');
+  return `
+  <article class="tile">
+    <div class="tile-imgwrap" onclick="openModal(${idx},0)">
+      ${img ? `<img class="cover" loading="lazy" src="${img}" alt="${name}">` : ''}
+    </div>
+    <div class="tile-body">
+      <h3>${name}</h3>
+      <p class="ref">${p.ref}</p>
+      <details>
+        <summary>${t('details')}</summary>
+        <p dir="rtl" lang="ar" style="font-family:Arial,sans-serif;font-size:13px;line-height:1.9;margin-top:8px;color:var(--fg2)">${p.details.replace(/\n/g,'<br>')}</p>
+        ${galleryHtml ? `<div class="tile-gallery">${galleryHtml}</div>` : ''}
+      </details>
+      <div class="tile-actions">
+        <a class="btn wa-btn sm" href="${waLink(productWaMsg(p))}" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn alt sm" href="#collections" onclick="openModal(${idx},0)">${t('details')}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderChain(container) {
+  const steps = [t('producers'), 'ZD RETAIL', t('ambassadors'), t('consumers')];
+  container.innerHTML = steps.map((s, i) => `
+    <div class="chain-item">
+      <div class="chain-step">
+        <span class="num">0${i+1}</span>
+        ${s}
+      </div>
+      ${i < steps.length - 1 ? '<span class="chain-arrow">→</span>' : ''}
+    </div>`).join('');
+}
+
+function renderOpps(container) {
+  container.innerHTML = `
+    <article class="opp-card">
+      <h3>${t('amb')}</h3>
+      <p>${t('ambDesc')}</p>
+      <a class="btn" href="#amb" onclick="nav('amb')">${t('amb')}</a>
+    </article>
+    <article class="opp-card">
+      <h3>${t('partner')}</h3>
+      <p>${t('partDesc')}</p>
+      <a class="btn alt" href="#partner" onclick="nav('partner')">${t('partner')}</a>
+    </article>`;
+}
+
+function renderContactChips(container) {
+  container.innerHTML = `
+    <div class="contact-chip">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:+21653823826">+216 53 823 826</a>
+    </div>
+    <div class="contact-chip">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <a href="mailto:commercial@zd-retail.com">commercial@zd-retail.com</a>
+    </div>`;
+}
+
+function renderForm(formEl, kind, hasCompany) {
+  const isAr = LANG === 'ar';
+  const baseFields = [
+    {key:'name', type:'text', required:true},
+    {key:'phone', type:'tel', required:true},
+    {key:'email', type:'email', required:false},
+    {key:'city', type:'text', required:false},
+    ...(hasCompany ? [{key:'company', type:'text', required:true}] : []),
+    {key:'time', type:'text', required:false}
+  ];
+  formEl.innerHTML = baseFields.map(f => `
+    <label>
+      ${t('fields.'+f.key)}${f.required ? ' *' : ''}
+      <input name="${f.key}" type="${f.type}" maxlength="200" ${f.required ? 'required' : ''} id="${kind}-${f.key}">
+    </label>`).join('') + `
+    <label>
+      ${t('fields.message')}
+      <textarea name="message" rows="4" maxlength="2000"></textarea>
+    </label>
+    <div class="hp"><input name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="check-row">
+      <input type="checkbox" name="consent" required>
+      ${t('fields.consent')}
+    </label>
+    <button type="submit" class="btn">${t('fields.send')}</button>`;
+
+  formEl.onsubmit = e => {
+    e.preventDefault();
+    if (formEl.querySelector('[name="website"]').value) return;
+    if (!formEl.checkValidity()) {
+      const msgEl = formEl.previousElementSibling;
+      msgEl.textContent = t('formErr');
+      msgEl.className = 'form-msg err';
+      return;
+    }
+    const data = new FormData(formEl);
+    const lines = [`Type: ${kind}`, `Lang: ${LANG}`];
+    ['name','phone','email','city','company','time','message'].forEach(k => {
+      const v = data.get(k);
+      if (v) lines.push(`${k}: ${v}`);
+    });
+    const msgEl = formEl.previousElementSibling;
+    msgEl.textContent = t('formOk');
+    msgEl.className = 'form-msg ok';
+    setTimeout(() => {
+      window.open(waLink(lines.join('\n')), '_blank');
+    }, 300);
+  };
+}
+
+/* ===================== MODAL ===================== */
+let modalImages = [];
+let modalIdx = 0;
+
+function openModal(productIdx, imgIdx) {
+  const p = PRODUCTS[productIdx];
+  modalImages = p.images;
+  modalIdx = imgIdx || 0;
+  document.getElementById('modalName').textContent = tObj(p);
+  document.getElementById('modalRef').textContent = p.ref;
+  document.getElementById('modalDetails').textContent = p.details;
+  renderModalThumbs(p);
+  setModalMain(modalIdx);
+  document.getElementById('modalActions').innerHTML = `
+    <a class="btn wa-btn" href="${waLink(productWaMsg(p))}" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      ${t('orderWa')}
+    </a>`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderModalThumbs(p) {
+  const container = document.getElementById('modalThumbs');
+  if (p.images.length <= 1) { container.hidden = true; return; }
+  container.hidden = false;
+  container.innerHTML = p.images.map((im, i) =>
+    `<img loading="lazy" src="assets/${im}" alt="${tObj(p)}" class="${i===modalIdx?'active':''}" onclick="setModalMain(${i})">`
+  ).join('');
+}
+
+function setModalMain(i) {
+  modalIdx = i;
+  const img = document.getElementById('modalMainImg');
+  img.src = 'assets/' + modalImages[i];
+  document.querySelectorAll('.modal-thumbs img').forEach((el, j) =>
+    el.classList.toggle('active', j === i)
+  );
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalBg') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal({target: document.getElementById('modalBg')});
+  if (document.getElementById('modalBg').classList.contains('open')) {
+    if (e.key === 'ArrowRight') setModalMain((modalIdx + 1) % modalImages.length);
+    if (e.key === 'ArrowLeft') setModalMain((modalIdx - 1 + modalImages.length) % modalImages.length);
+  }
+});
+
+/* ===================== RENDER VIEWS ===================== */
+
+function renderNav() {
+  const links = document.getElementById('navLinks');
+  const langSw = document.getElementById('langSw');
+  const mobileLinks = document.getElementById('mobileLinks');
+  const mobileLangs = document.getElementById('mobileLangs');
+
+  links.innerHTML = Object.entries(T.nav).map(([k, v]) =>
+    `<a href="#${k}" data-nav="${k}" onclick="nav('${k}')" class="${currentView===k?'active':''}">${v[LANG]||v.fr}</a>`
+  ).join('');
+
+  mobileLinks.innerHTML = Object.entries(T.nav).map(([k, v]) =>
+    `<a href="#${k}" data-nav="${k}" onclick="nav('${k}')" class="${currentView===k?'active':''}">${v[LANG]||v.fr}</a>`
+  ).join('');
+
+  const langs = {fr:'FR', ar:'عربي', en:'EN'};
+  langSw.innerHTML = Object.entries(langs).map(([k, v]) =>
+    `<button class="${LANG===k?'active':''}" onclick="setLang('${k}')">${v}</button>`
+  ).join('');
+  mobileLangs.innerHTML = Object.entries(langs).map(([k, v]) =>
+    `<button class="${LANG===k?'active':''}" onclick="setLang('${k}')">${v}</button>`
+  ).join('');
+}
+
+function renderHome() {
+  document.getElementById('h-eyebrow').textContent = 'ZD RETAIL · دوّر الدولاب';
+  document.getElementById('h-headline').textContent = t('headline');
+  document.getElementById('h-intro').textContent = t('intro');
+
+  const actions = document.getElementById('h-actions');
+  actions.innerHTML = `
+    <a class="btn" href="#amb" onclick="nav('amb')">${t('amb')}</a>
+    <a class="btn alt" href="#partner" onclick="nav('partner')">${t('partner')}</a>`;
+
+  setVideo(document.getElementById('heroVideo'), VIDEOS[0]);
+
+  document.getElementById('h-model-title').textContent = t('oneModel');
+  renderChain(document.getElementById('h-chain'));
+  renderOpps(document.getElementById('h-opps'));
+
+  document.getElementById('h-coll-title').textContent = t('coll');
+  document.getElementById('h-coll-link').textContent = t('viewAll');
+  const featIdx = [0,1,5,11,14,23];
+  document.getElementById('h-products').innerHTML = featIdx
+    .map(i => PRODUCTS[i] ? renderProductCard(PRODUCTS[i]) : '').join('');
+
+  document.getElementById('h-vid-title').textContent = t('videos');
+  document.getElementById('h-vid-link').textContent = t('seeAll');
+  document.getElementById('h-videos').innerHTML = VIDEOS.slice(0,3).map(v => `
+    <article class="vtile">
+      <video controls playsinline preload="none" src="assets/${v.file}" poster="assets/${v.poster}"></video>
+      <div class="vtile-title">${tObj(v)}</div>
+    </article>`).join('');
+}
+
+function renderAbout() {
+  document.getElementById('ab-title').textContent = t('nav.about');
+  document.getElementById('ab-model-title').textContent = t('model');
+  document.getElementById('ab-intro').textContent = t('intro');
+  renderChain(document.getElementById('ab-chain'));
+  const feats = document.getElementById('ab-feats');
+  feats.innerHTML = T.feats[LANG].map(f => `<li>${f}</li>`).join('');
+  document.getElementById('ab-actions').innerHTML = `
+    <a class="btn" href="#amb" onclick="nav('amb')">${t('amb')}</a>
+    <a class="btn alt" href="#partner" onclick="nav('partner')">${t('partner')}</a>`;
+  setVideo(document.getElementById('aboutVideo'), VIDEOS[0]);
+  document.getElementById('ab-opp-title').textContent = t('oneModel');
+  renderOpps(document.getElementById('ab-opps'));
+}
+
+function renderConcept() {
+  document.getElementById('co-title').textContent = t('nav.concept');
+  document.getElementById('co-intro').textContent = t('intro');
+  renderChain(document.getElementById('co-chain'));
+  const feats = document.getElementById('co-feats');
+  feats.innerHTML = T.feats[LANG].map(f => `<li>${f}</li>`).join('');
+  document.getElementById('co-actions').innerHTML = `
+    <a class="btn" href="#amb" onclick="nav('amb')">${t('amb')}</a>
+    <a class="btn alt" href="#partner" onclick="nav('partner')">${t('partner')}</a>`;
+  setVideo(document.getElementById('conceptVideo'), VIDEOS[2]);
+  document.getElementById('co-opp-title').textContent = t('oneModel');
+  renderOpps(document.getElementById('co-opps'));
+}
+
+function renderCollections() {
+  document.getElementById('cl-title').textContent = t('coll');
+  const filter = document.getElementById('cl-filter');
+  filter.innerHTML = Object.entries(T.cats).map(([k, v]) =>
+    `<button class="fpill ${currentCat===k?'active':''}" onclick="filterCat('${k}')">${v[LANG]||v.fr}</button>`
+  ).join('');
+  renderFilteredProducts();
+}
+
+function filterCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.fpill').forEach(el =>
+    el.classList.toggle('active', el.textContent.trim() === (T.cats[cat][LANG]||T.cats[cat].fr))
+  );
+  renderFilteredProducts();
+}
+
+function renderFilteredProducts() {
+  const filtered = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
+  document.getElementById('cl-grid').innerHTML = filtered.map(p => renderProductCard(p)).join('');
+}
+
+function renderAmb() {
+  document.getElementById('am-title').textContent = t('amb');
+  document.getElementById('am-desc').textContent = t('ambLong');
+  renderContactChips(document.getElementById('am-chips'));
+  renderForm(document.getElementById('amForm'), 'amb', false);
+  setVideo(document.getElementById('ambVideo'), VIDEOS[1]);
+}
+
+function renderPartner() {
+  document.getElementById('pa-title').textContent = t('partner');
+  document.getElementById('pa-desc').textContent = t('partLong');
+  renderContactChips(document.getElementById('pa-chips'));
+  renderForm(document.getElementById('paForm'), 'partner', true);
+  setVideo(document.getElementById('partnerVideo'), VIDEOS[2]);
+}
+
+function renderVideos() {
+  document.getElementById('vi-title').textContent = t('videos');
+  document.getElementById('vi-grid').innerHTML = VIDEOS.map(v => `
+    <article class="vtile">
+      <video controls playsinline preload="none" src="assets/${v.file}" poster="assets/${v.poster}"></video>
+      <div class="vtile-title">${tObj(v)}</div>
+    </article>`).join('');
+}
+
+function renderContact() {
+  document.getElementById('ct-title').textContent = t('contactTitle');
+  renderContactChips(document.getElementById('ct-chips'));
+  renderForm(document.getElementById('ctForm'), 'contact', false);
+}
+
+function renderPrivacy() {
+  document.getElementById('pr-title').textContent = t('privacy');
+  document.getElementById('pr-text').textContent = t('privacyText');
+}
+
+function renderFooter() {
+  document.getElementById('f-desc').textContent = t('intro');
+  document.getElementById('f-nav-title').textContent = t('navTitle');
+  document.getElementById('f-contact-title').textContent = t('contactInfo');
+  document.getElementById('f-nav').innerHTML = Object.entries(T.nav).map(([k,v]) =>
+    `<a href="#${k}" onclick="nav('${k}')">${v[LANG]||v.fr}</a>`
+  ).join('');
+  document.getElementById('f-year').textContent = new Date().getFullYear();
+  document.getElementById('f-privacy').textContent = t('privacy');
+}
+
+function renderView(view) {
+  VIEWS.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.classList.toggle('active', v === view);
+  });
+  const renderers = {
+    home: renderHome,
+    about: renderAbout,
+    concept: renderConcept,
+    collections: renderCollections,
+    amb: renderAmb,
+    partner: renderPartner,
+    videos: renderVideos,
+    contact: renderContact,
+    privacy: renderPrivacy
+  };
+  if (renderers[view]) renderers[view]();
+}
+
+function renderAll() {
+  renderNav();
+  renderView(currentView);
+  renderFooter();
+}
+
+/* ===================== INIT ===================== */
+(function init() {
+  try {
+    const saved = localStorage.getItem('zd-lang');
+    if (['fr','ar','en'].includes(saved)) LANG = saved;
+  } catch(e) {}
+
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+
+  const hash = location.hash.replace('#', '');
+  if (VIEWS.includes(hash)) currentView = hash;
+  else { history.replaceState(null, '', '#home'); currentView = 'home'; }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
