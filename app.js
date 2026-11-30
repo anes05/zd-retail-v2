@@ -68,6 +68,7 @@ const T = {
   sending:  {fr:'Envoi en cours…',ar:'نبعثو في رسالتك…',en:'Sending…'},
   formSent: {fr:'Votre demande a bien été envoyée. Nous vous répondrons rapidement. Merci !',ar:'مطلبك تبعث. باش نجاوبوك في أقرب وقت. يعطيك الصحة!',en:'Your request has been sent. We will get back to you shortly. Thank you!'},
   formFail: {fr:'L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp.',ar:'ما تمّش الإرسال. عاود جرّب ولّا ابعثلنا على واتساب.',en:'Sending failed. Please try again or write to us on WhatsApp.'},
+  sendEmail:{fr:'Envoyer par email',ar:'ابعث بالإيميل',en:'Send by email'},
   sendWa:   {fr:'Envoyer via WhatsApp',ar:'ابعث على واتساب',en:'Send via WhatsApp'},
   formErr:  {fr:'Veuillez remplir les champs obligatoires.',ar:'عمّر الخانات المطلوبة من فضلك.',en:'Please fill in the required fields.'},
   feats: {
@@ -260,6 +261,8 @@ const EJ_ON = !!(EJ.serviceId && EJ.templateId && EJ.publicKey);
 const EMAIL_ON = EJ_ON;
 if (EJ_ON && window.emailjs) emailjs.init({publicKey: EJ.publicKey});
 
+const SEND_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
+
 const AUTOCOMPLETE = {name:'name', phone:'tel', email:'email', city:'address-level2', company:'organization'};
 
 function renderForm(formEl, kind, hasCompany) {
@@ -287,7 +290,7 @@ function renderForm(formEl, kind, hasCompany) {
       <span>${t('fields.consent')}<span class="field-err" hidden></span></span>
     </label>
     <div class="form-actions">
-      <button type="submit" class="btn">${t('fields.send')}</button>
+      <button type="submit" class="btn send-btn">${SEND_ICON} ${t(EMAIL_ON ? 'sendEmail' : 'fields.send')}</button>
       ${EMAIL_ON ? `<button type="button" class="btn wa-btn" data-wa>${waIcon(16)} ${t('sendWa')}</button>` : ''}
     </div>`;
 
