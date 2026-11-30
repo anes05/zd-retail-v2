@@ -253,9 +253,12 @@ function renderContactChips(container) {
     </div>`;
 }
 
-/* Email sending (static site): paste a Web3Forms access key in config.js to enable it */
-const EMAIL_KEY = (window.ZD_CONFIG && window.ZD_CONFIG.web3formsKey) || '';
-const EMAIL_ON = EMAIL_KEY.length > 0;
+/* Email sending (static site) through EmailJS; IDs live in config.js */
+const CFG = window.ZD_CONFIG || {};
+const EJ = CFG.emailjs || {};
+const EJ_ON = !!(EJ.serviceId && EJ.templateId && EJ.publicKey);
+const EMAIL_ON = EJ_ON;
+if (EJ_ON && window.emailjs) emailjs.init({publicKey: EJ.publicKey});
 
 const AUTOCOMPLETE = {name:'name', phone:'tel', email:'email', city:'address-level2', company:'organization'};
 
@@ -353,24 +356,25 @@ function renderForm(formEl, kind, hasCompany) {
     btn.disabled = true;
     showMsg(esc(t('sending')), 'ok');
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({
-          access_key: EMAIL_KEY,
-          subject: `ZD RETAIL — ${kindLabel}`,
-          from_name: 'ZD RETAIL (site web)',
-          ...fields,
-          message: fields.message || '—',
-          type: kind, lang: LANG, page: location.pathname.split('/').pop() || 'index.html',
-          botcheck: ''
-        })
+      if (!window.emailjs) throw new Error('EmailJS SDK not loaded');
+      await emailjs.send(EJ.serviceId, EJ.templateId, {
+        kind: kindLabel,
+        name: fields.name || '',
+        phone: fields.phone || '',
+        email: fields.email || '',
+        reply_to: fields.email || '',
+        city: fields.city || '',
+        company: fields.company || '',
+        time: fields.time || '',
+        message: fields.message || '',
+        date: new Date().toLocaleString('fr-TN'),
+        page: location.pathname.split('/').pop() || 'index.html',
+        lang: LANG
       });
-      const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.message || res.status);
       showMsg(esc(t('formSent')), 'ok');
       formEl.reset();
     } catch (err) {
+      console.error('EmailJS send failed:', err);
       showMsg(`${esc(t('formFail'))} <a href="${waUrl(fields)}" target="_blank" rel="noopener">${esc(t('sendWa'))}</a>`, 'err');
     } finally {
       btn.disabled = false;

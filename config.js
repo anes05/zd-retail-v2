@@ -1,9 +1,10 @@
 /* ZD RETAIL — site settings
-   EMAIL SENDING (optional, no server needed):
-   1. Go to https://web3forms.com and enter the address that should receive the requests
-      (e.g. commercial@zd-retail.com). The access key is e-mailed to you.
-   2. Paste the key below. Forms then send an e-mail; "Send via WhatsApp" stays available.
-   Leave it empty and the forms only open WhatsApp. */
+   EmailJS (forms -> commercial@zd-retail.com). The recipient address is set in the EmailJS template,
+   not here. The public key is meant to be visible in the page. */
 window.ZD_CONFIG = {
-  web3formsKey: '61eae612-73e6-4a5d-b46b-fa9f7779b191'
+  emailjs: {
+    serviceId: 'service_15p51f7',
+    templateId: 'template_dlbszb9',
+    publicKey: 'n-Om0gUZEZV8dJZv4'
+  }
 };

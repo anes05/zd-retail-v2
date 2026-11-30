@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZD RETAIL — {{kind}}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f7f9;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#183747;">
+  <!-- preheader (inbox preview text) -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{kind}} — {{name}} — {{phone}}</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f7f9;padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dce5ea;border-radius:14px;overflow:hidden;">
+
+          <!-- header -->
+          <tr>
+            <td style="background:#183747;padding:26px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="font-size:26px;font-weight:800;letter-spacing:-0.5px;color:#ffffff;">
+                    <span style="color:#ffffff;">ZD</span> <span style="color:#6cbfe8;">RETAIL</span>
+                  </td>
+                  <td align="right" style="font-size:15px;color:#ffffff;opacity:.85;">دوّر الدولاب</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr><td style="height:4px;background:#c9430b;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+          <!-- title -->
+          <tr>
+            <td style="padding:30px 30px 6px 30px;">
+              <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#236e96;">Nouvelle demande · {{date}}</div>
+              <h1 style="margin:10px 0 0 0;font-size:24px;line-height:1.25;color:#183747;">{{kind}}</h1>
+              <p style="margin:8px 0 0 0;font-size:14px;color:#526a78;">Reçue depuis le site ({{page}}) · langue du visiteur : {{lang}}</p>
+            </td>
+          </tr>
+
+          <!-- details -->
+          <tr>
+            <td style="padding:22px 30px 6px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f7f9;border:1px solid #dce5ea;border-radius:10px;">
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #dce5ea;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Nom et prénom</div>
+                    <div style="font-size:16px;font-weight:700;color:#183747;margin-top:3px;">{{name}}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #dce5ea;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Téléphone</div>
+                    <div style="font-size:16px;font-weight:700;margin-top:3px;"><a href="tel:{{phone}}" style="color:#236e96;text-decoration:none;">{{phone}}</a></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #dce5ea;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Email</div>
+                    <div style="font-size:16px;font-weight:700;color:#183747;margin-top:3px;">{{email}}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #dce5ea;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Ville / Gouvernorat</div>
+                    <div style="font-size:16px;font-weight:700;color:#183747;margin-top:3px;">{{city}}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #dce5ea;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Raison sociale (partenaires)</div>
+                    <div style="font-size:16px;font-weight:700;color:#183747;margin-top:3px;">{{company}}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;">Créneau de rappel</div>
+                    <div style="font-size:16px;font-weight:700;color:#183747;margin-top:3px;">{{time}}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- message -->
+          <tr>
+            <td style="padding:18px 30px 6px 30px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526a78;margin-bottom:8px;">Message</div>
+              <div style="background:#ffffff;border:1px solid #dce5ea;border-left:4px solid #c9430b;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.65;color:#183747;white-space:pre-wrap;">{{message}}</div>
+            </td>
+          </tr>
+
+          <!-- action -->
+          <tr>
+            <td style="padding:24px 30px 30px 30px;">
+              <a href="tel:{{phone}}" style="display:inline-block;background:#c9430b;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;margin:0 8px 8px 0;">Appeler</a>
+              <a href="mailto:{{reply_to}}?subject=Re%3A%20ZD%20RETAIL" style="display:inline-block;background:#236e96;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;margin:0 8px 8px 0;">Répondre par email</a>
+            </td>
+          </tr>
+
+          <!-- footer -->
+          <tr>
+            <td style="background:#f3f7f9;border-top:1px solid #dce5ea;padding:18px 30px;font-size:12px;line-height:1.6;color:#526a78;">
+              Message envoyé automatiquement depuis le formulaire du site ZD RETAIL.<br>
+              Les données reçues ne servent qu’à répondre à la demande.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
